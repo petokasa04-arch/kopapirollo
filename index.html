@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Kő Papír Olló Játék</title>
+    <style>
+        /* CSS - Ez felel a kinézetért */
+        body {
+            background: #1a1a2e; /* Sötétkék háttér */
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 { color: #e94560; }
+
+        .pontok {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .pont-doboz {
+            background: #16213e;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid #4ecca3;
+            text-align: center;
+        }
+
+        /* EZ A RÉSZ OLDJA MEG AZ ÓRIÁSI KÉPEK PROBLÉMÁJÁT */
+        .valasztasok-kontener {
+            display: flex;         /* Egymás mellé teszi őket */
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .kor {
+            width: 150px;          /* Fix szélesség a körnek */
+            height: 150px;         /* Fix magasság a körnek */
+            border-radius: 50%;    /* Ettől lesz kör */
+            overflow: hidden;      /* Levágja a képet, ami kilóg a körből */
+            border: 5px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+            background: white;
+        }
+
+        .kor:hover {
+            transform: scale(1.1);
+            border-color: #e94560;
+        }
+
+        .kor img {
+            width: 100%;           /* A kép kitölti a kört széltében */
+            height: 100%;          /* A kép kitölti a kört magasságban */
+            object-fit: cover;     /* Nem torzítja el az arcot, levágja a széleket */
+        }
+
+        #uzenet {
+            font-size: 20px;
+            height: 30px;
+            margin: 20px 0;
+            color: #4ecca3;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kő • Papír • Olló</h1>
+
+    <div class="pontok">
+        <div class="pont-doboz">Játékos: <span id="jatekos_pont">0</span></div>
+        <div class="pont-doboz">Gép: <span id="gep_pont">0</span></div>
+    </div>
+
+    <p id="uzenet">Kattints egy képre!</p>
+
+    <div class="valasztasok-kontener">
+        <div class="kor" onclick="jatek('ko')">
+            <img src="ko.png" alt="Kő">
+        </div>
+
+        <div class="kor" onclick="jatek('papir')">
+            <img src="papir1.jpg" alt="Papír">
+        </div>
+
+        <div class="kor" onclick="jatek('ollo')">
+            <img src="ollo1.png" alt="Olló">
+        </div>
+    </div>
+
+    <button onclick="reset()">Újrakezdés</button>
+
+    <script>
+        /* JavaScript - Ez felel a működésért */
+        let pPont = 0;
+let gPont = 0;
+
+function jatek(valasztas) {
+    const lehetosegek = ['ko', 'papir', 'ollo'];
+    // A gép véletlenszerűen választ a fenti listából
+    const gepIndex = Math.floor(Math.random() * 3);
+    const gep = lehetosegek[gepIndex];
+    
+    let eredmeny = "";
+    const uzenetElem = document.getElementById('uzenet');
+
+    // 1. DÖNTETLEN ESET
+    if (valasztas === gep) {
+        eredmeny = "Döntetlen! 🤝";
+        uzenetElem.style.color = "white";
+    } 
+    // 2. A JÁTÉKOS NYER (minden lehetséges kombináció)
+    else if (
+        (valasztas === 'ko' && gep === 'ollo') || 
+        (valasztas === 'papir' && gep === 'ko') || 
+        (valasztas === 'ollo' && gep === 'papir')
+    ) {
+        eredmeny = "Nyertél! 🎉";
+        pPont++;
+        uzenetElem.style.color = "#4ecca3"; // Zöld szín a győzelemhez
+    } 
+    // 3. MINDEN MÁS ESETBEN A GÉP NYER
+    else {
+        eredmeny = "Vesztettél! 💀";
+        gPont++;
+        uzenetElem.style.color = "#e94560"; // Piros szín a vereséghez
+    }
+
+    // Kiírás a képernyőre
+    document.getElementById('uzenet').innerText = 
+        `Te: ${fordit(valasztas)} vs. Gép: ${fordit(gep)} | ${eredmeny}`;
+    
+    document.getElementById('jatekos_pont').innerText = pPont;
+    document.getElementById('gep_pont').innerText = gPont;
+}
+
+// Segédfüggvény, hogy szebben írjuk ki a neveket
+function fordit(szo) {
+    if (szo === 'ko') return "Kő";
+    if (szo === 'papir') return "Papír";
+    if (szo === 'ollo') return "Olló";
+}
+    </script>
+</body>
+</html>
